@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Smart Complaint Management System</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="brand-mark">SCM</span>Smart Complaint Management</a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="track-complaint.html">Track Complaint</a>
+      <a href="login.html">Log In</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Report a Complaint</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span id="navToggleIcon"></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-top:var(--space-12);">
+    <div class="container" style="max-width:860px;">
+      <h1>About the platform</h1>
+      <p class="lead text-muted">Smart Complaint Management System is a civic technology platform that connects citizens directly with the local government departments responsible for fixing everyday problems.</p>
+
+      <h2 class="mt-4">Project overview</h2>
+      <p>Most civic complaints today are reported informally — a phone call, a social media post, a visit to an office — with no reliable way to track what happens next. This platform replaces that with a single, transparent system: citizens submit a complaint with a photo and location, AI suggests the right category and department, and every status change is logged and visible until the issue is resolved.</p>
+
+      <h2>Mission and objectives</h2>
+      <ul>
+        <li>Give citizens a simple, trustworthy way to report civic issues and follow their progress.</li>
+        <li>Route complaints to the correct department automatically, reducing manual triage delays.</li>
+        <li>Hold departments accountable with SLA deadlines, escalation and performance reporting.</li>
+        <li>Give administrators the data they need to see patterns and allocate resources effectively.</li>
+      </ul>
+
+      <h2>How the system works</h2>
+      <div class="grid-3 mt-4">
+        <div class="feature-card">
+          <div class="feature-icon"></div>
+          <h3 style="font-size:var(--fs-base);">1. Report</h3>
+          <p class="text-sm text-muted">A citizen submits a title, description, optional photo, and location (GPS or a typed address).</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"></div>
+          <h3 style="font-size:var(--fs-base);">2. Classify &amp; Route</h3>
+          <p class="text-sm text-muted">A trained text-classification model suggests a category and confidence score. High-confidence predictions route automatically; uncertain ones go to an administrator for review.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"></div>
+          <h3 style="font-size:var(--fs-base);">3. Resolve &amp; Confirm</h3>
+          <p class="text-sm text-muted">Department staff work the complaint through a validated status workflow, and the citizen is notified and asked for feedback once it's resolved.</p>
+        </div>
+      </div>
+
+      <h2 class="mt-4">Technology overview</h2>
+      <p>The frontend is built with plain HTML, CSS and JavaScript (no framework), talking to a Python Flask REST API backed by a PostgreSQL database (hosted on Neon). Complaint categorization is powered by a scikit-learn text classifier (TF-IDF + Naive Bayes). Maps use Leaflet with OpenStreetMap, and analytics charts use Chart.js.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Smart Complaint Management System. All rights reserved.</span>
+      <span><a href="index.html">Back to home</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

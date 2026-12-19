@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In | Smart Complaint Management System</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="auth-shell">
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="brand-mark">SCM</span>Smart Complaint Management</a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="track-complaint.html">Track Complaint</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span id="navToggleIcon"></span></button>
+  </div>
+</header>
+
+<main class="auth-main">
+  <div class="card auth-card card-pad">
+    <div class="brand"><span class="brand-mark">SCM</span></div>
+    <h1>Welcome back</h1>
+    <p class="subtitle">Log in to report and track your complaints.</p>
+
+    <div class="form-error-banner" id="errorBanner" role="alert"></div>
+    <div class="form-success-banner" id="successBanner" role="status"></div>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="email">Email address</label>
+        <div class="input-with-icon">
+          <span id="mailIconSlot"></span>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-with-icon" style="position:relative;">
+          <input type="password" id="password" name="password" autocomplete="current-password" required style="padding-right:44px;">
+          <button type="button" class="password-toggle" id="togglePassword" aria-label="Show password"></button>
+        </div>
+      </div>
+      <div class="flex items-center justify-between mb-0" style="margin-bottom:var(--space-5);">
+        <label class="checkbox-row" style="margin-bottom:0;">
+          <input type="checkbox" id="rememberMe"> Remember me
+        </label>
+        <a href="#" id="forgotLink" class="text-sm">Forgot password?</a>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="loginSubmit">Log In</button>
+    </form>
+
+    <div id="forgotForm" style="display:none;">
+      <div class="field">
+        <label for="forgotEmail">Enter your account email</label>
+        <input type="email" id="forgotEmail">
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="forgotSubmit">Send Reset Link</button>
+      <button type="button" class="btn btn-ghost btn-block mt-2" id="backToLogin">Back to login</button>
+    </div>
+
+    <p class="auth-switch">Don't have an account? <a href="register.html">Register as a citizen</a></p>
+  </div>
+</main>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/home.js"></script>
+<script src="assets/js/auth.js"></script>
+</body>
+</html>

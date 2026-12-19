@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dashboard | Smart Complaint Management System</title>
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+</head>
+<body>
+
+<div class="dashboard-shell">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">SCM</span> Citizen Portal</div>
+    <nav id="sidebarNav"></nav>
+    <div class="sidebar-footer">
+      <button class="nav-item" id="logoutBtn"></button>
+    </div>
+  </aside>
+
+  <div class="dashboard-main">
+    <header class="topbar">
+      <div class="flex items-center gap-3">
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu"></button>
+        <span class="page-title" id="pageTitle">Overview</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+          <span id="notifIconSlot"></span>
+          <span class="notif-dot" id="notifDot" style="display:none;"></span>
+        </button>
+        <div class="avatar-chip" id="avatarChip">
+          <span class="avatar-circle" id="avatarInitials">C</span>
+          <span class="text-sm" id="userNameChip" style="font-weight:600;">Citizen</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ===================== OVERVIEW ===================== -->
+      <section class="content-section active" id="section-overview">
+        <div class="page-head">
+          <div><h1 style="margin-bottom:0;">Welcome back</h1><p id="welcomeSub">Here's a summary of your complaints.</p></div>
+          <button class="btn btn-primary" data-goto="submit">+ New Complaint</button>
+        </div>
+        <div class="stat-grid" id="overviewStats">
+          <div class="card-pad card skeleton skeleton-row" style="height:88px;"></div>
+          <div class="card-pad card skeleton skeleton-row" style="height:88px;"></div>
+          <div class="card-pad card skeleton skeleton-row" style="height:88px;"></div>
+          <div class="card-pad card skeleton skeleton-row" style="height:88px;"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><h3 style="margin:0;">Recent complaints</h3><a href="#" data-goto="complaints" class="text-sm">View all</a></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Title</th><th>Status</th><th>Priority</th><th>Filed</th></tr></thead>
+              <tbody id="recentComplaintsBody"><tr><td colspan="5"><div class="skeleton skeleton-row"></div></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SUBMIT COMPLAINT ===================== -->
+      <section class="content-section" id="section-submit">
+        <div class="page-head"><div><h1 style="margin-bottom:0;">Submit a Complaint</h1><p>Give as much detail as you can -- it helps staff resolve it faster.</p></div></div>
+        <div class="panel" style="max-width:760px;">
+          <form id="complaintForm">
+            <div class="field">
+              <label for="cTitle">Complaint title</label>
+              <input type="text" id="cTitle" placeholder="e.g. Large pothole on 5th Avenue" required maxlength="200">
+            </div>
+            <div class="field">
+              <label for="cDescription">Detailed description</label>
+              <textarea id="cDescription" placeholder="Describe what's wrong, since when, and any safety concerns" required></textarea>
+            </div>
+
+            <div class="field">
+              <label>AI category suggestion</label>
+              <div id="aiPredictionBox" class="card-pad" style="background:var(--color-blue-light);border-radius:var(--radius-sm);font-size:var(--fs-sm);">
+                Start typing a title and description to see a suggested category.
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cPriority">Priority suggestion</label>
+              <select id="cPriority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+                <option value="Critical">Critical</option>
+              </select>
+              <p class="hint">You can suggest a priority; staff may adjust it based on severity.</p>
+            </div>
+
+            <div class="field">
+              <label>Photograph <span class="text-muted text-xs">(optional, PNG/JPG/WEBP, max 6MB)</span></label>
+              <input type="file" id="cImage" accept=".png,.jpg,.jpeg,.webp">
+              <img id="imagePreview" class="photo-preview" style="display:none;">
+            </div>
+
+            <div class="field">
+              <label>Location</label>
+              <div class="flex gap-3 mt-2" style="margin-bottom:var(--space-3);flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" id="useGpsBtn"></button>
+                <span class="text-xs text-muted" id="gpsStatus"></span>
+              </div>
+              <div class="map-box" id="submitMap"></div>
+              <input type="hidden" id="cLat">
+              <input type="hidden" id="cLng">
+            </div>
+
+            <div class="field">
+              <label for="cAddress">Address or landmark</label>
+              <input type="text" id="cAddress" placeholder="e.g. Opposite City Park main gate">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="submitComplaintBtn">Submit Complaint</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===================== MY COMPLAINTS ===================== -->
+      <section class="content-section" id="section-complaints">
+        <div class="page-head"><div><h1 style="margin-bottom:0;">My Complaints</h1><p>Every complaint you've filed, with live status.</p></div></div>
+        <div class="filter-bar">
+          <div class="search-box"><span id="searchIconSlot"></span><input type="text" id="myComplaintsSearch" placeholder="Search by title or tracking number"></div>
+          <select id="myComplaintsStatus"><option value="">All statuses</option></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tracking #</th><th>Title</th><th>Category</th><th>Department</th><th>Priority</th><th>Status</th><th>Filed</th><th></th></tr></thead>
+            <tbody id="myComplaintsBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="myComplaintsPagination"></div>
+      </section>
+
+      <!-- ===================== TRACK ===================== -->
+      <section class="content-section" id="section-track">
+        <div class="page-head"><div><h1 style="margin-bottom:0;">Track a Complaint</h1><p>Look up any complaint by its tracking number.</p></div></div>
+        <div class="panel" style="max-width:640px;">
+          <form id="dashboardTrackForm" class="flex gap-3" style="flex-wrap:wrap;">
+            <input type="text" id="dashboardTrackingNumber" placeholder="e.g. SCM-20261219-7F3Q" style="flex:1;min-width:220px;">
+            <button type="submit" class="btn btn-primary">Track</button>
+          </form>
+        </div>
+        <div id="dashboardTrackResult" class="mt-4"></div>
+      </section>
+
+      <!-- ===================== NOTIFICATIONS ===================== -->
+      <section class="content-section" id="section-notifications">
+        <div class="page-head"><div><h1 style="margin-bottom:0;">Notifications</h1><p>Updates on your complaints.</p></div></div>
+        <div class="panel" id="notificationsPanel"></div>
+      </section>
+
+      <!-- ===================== PROFILE ===================== -->
+      <section class="content-section" id="section-profile">
+        <div class="page-head"><div><h1 style="margin-bottom:0;">My Profile</h1><p>Your account details.</p></div></div>
+        <div class="panel" style="max-width:480px;">
+          <div class="field"><label>Full name</label><input type="text" id="profileName" disabled></div>
+          <div class="field"><label>Email</label><input type="text" id="profileEmail" disabled></div>
+          <div class="field"><label>Phone</label><input type="text" id="profilePhone" disabled></div>
+          <div class="field"><label>Member since</label><input type="text" id="profileCreated" disabled></div>
+          <p class="text-xs text-muted">Profile editing isn't wired up yet in this build -- add a PATCH /api/citizen/profile endpoint to enable it.</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===================== COMPLAINT DETAILS MODAL ===================== -->
+<div class="modal-overlay" id="detailsModalOverlay">
+  <div class="modal modal-lg">
+    <div class="modal-head">
+      <h2 id="detailsTitle" style="margin:0;">Complaint details</h2>
+      <button class="modal-close" id="detailsCloseBtn" aria-label="Close"></button>
+    </div>
+    <div id="detailsBody"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../assets/js/icons.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/citizen-dashboard.js"></script>
+</body>
+</html>

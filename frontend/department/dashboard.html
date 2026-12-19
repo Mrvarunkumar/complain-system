@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Department Dashboard | Smart Complaint Management System</title>
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+</head>
+<body>
+
+<div class="dashboard-shell">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">SCM</span> Department Portal</div>
+    <nav id="sidebarNav"></nav>
+    <div class="sidebar-footer">
+      <button class="nav-item" id="logoutBtn"></button>
+    </div>
+  </aside>
+
+  <div class="dashboard-main">
+    <header class="topbar">
+      <div class="flex items-center gap-3">
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu"></button>
+        <span class="page-title" id="pageTitle">Overview</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="avatar-chip" id="avatarChip">
+          <span class="avatar-circle" id="avatarInitials">S</span>
+          <span class="text-sm" id="userNameChip" style="font-weight:600;">Staff</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ===================== OVERVIEW ===================== -->
+      <section class="content-section active" id="section-overview">
+        <div class="page-head"><div><h1 style="margin-bottom:0;">Department Overview</h1><p id="deptNameSub">Your department's current workload.</p></div></div>
+        <div class="stat-grid" id="overviewStats"></div>
+      </section>
+
+      <!-- ===================== ASSIGNED COMPLAINTS ===================== -->
+      <section class="content-section" id="section-complaints">
+        <div class="page-head"><div><h1 style="margin-bottom:0;">Assigned Complaints</h1><p>Work through complaints routed to your department.</p></div></div>
+        <div class="filter-bar">
+          <select id="filterStatus"><option value="">All statuses</option></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tracking #</th><th>Title</th><th>Category</th><th>Priority</th><th>SLA Deadline</th><th>Status</th><th></th></tr></thead>
+            <tbody id="complaintsBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="complaintsPagination"></div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===================== COMPLAINT DETAILS MODAL ===================== -->
+<div class="modal-overlay" id="detailsModalOverlay">
+  <div class="modal modal-lg">
+    <div class="modal-head"><h2 id="detailsTitle" style="margin:0;">Complaint details</h2><button class="modal-close" id="detailsCloseBtn"></button></div>
+    <div id="detailsBody"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../assets/js/icons.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/department-dashboard.js"></script>
+</body>
+</html>

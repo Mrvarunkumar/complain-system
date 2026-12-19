@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Smart Complaint Management System</title>
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+</head>
+<body>
+
+<div class="dashboard-shell">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">SCM</span> Admin Console</div>
+    <nav id="sidebarNav"></nav>
+    <div class="sidebar-footer">
+      <button class="nav-item" id="logoutBtn"></button>
+    </div>
+  </aside>
+
+  <div class="dashboard-main">
+    <header class="topbar">
+      <div class="flex items-center gap-3">
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu"></button>
+        <span class="page-title" id="pageTitle">Overview</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="avatar-chip" id="avatarChip">
+          <span class="avatar-circle" id="avatarInitials">A</span>
+          <span class="text-sm" id="userNameChip" style="font-weight:600;">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ===================== OVERVIEW ===================== -->
+      <section class="content-section active" id="section-overview">
+        <div class="page-head"><div><h1 style="margin-bottom:0;">System Overview</h1><p>Live snapshot across every department.</p></div></div>
+        <div class="stat-grid" id="overviewStats"></div>
+        <div class="chart-grid">
+          <div class="panel"><h3 style="font-size:var(--fs-base);">Complaints by category</h3><div class="chart-box"><canvas id="chartCategory"></canvas></div></div>
+          <div class="panel"><h3 style="font-size:var(--fs-base);">Complaints by department</h3><div class="chart-box"><canvas id="chartDepartment"></canvas></div></div>
+          <div class="panel"><h3 style="font-size:var(--fs-base);">Monthly trend</h3><div class="chart-box"><canvas id="chartTrend"></canvas></div></div>
+          <div class="panel"><h3 style="font-size:var(--fs-base);">Priority distribution</h3><div class="chart-box"><canvas id="chartPriority"></canvas></div></div>
+        </div>
+        <div class="panel">
+          <h3 style="font-size:var(--fs-base);">Complaint locations</h3>
+          <div class="map-box" id="overviewMap" style="height:360px;"></div>
+        </div>
+      </section>
+
+      <!-- ===================== COMPLAINTS ===================== -->
+      <section class="content-section" id="section-complaints">
+        <div class="page-head"><div><h1 style="margin-bottom:0;">Complaint Management</h1><p>Search, filter, assign and reassign complaints.</p></div></div>
+        <div class="filter-bar">
+          <div class="search-box"><span id="searchIconSlot"></span><input type="text" id="filterSearch" placeholder="Search title or tracking #"></div>
+          <select id="filterStatus"><option value="">All statuses</option></select>
+          <select id="filterPriority"><option value="">All priorities</option></select>
+          <select id="filterDepartment"><option value="">All departments</option></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tracking #</th><th>Title</th><th>Category</th><th>Department</th><th>Priority</th><th>Status</th><th>Filed</th><th></th></tr></thead>
+            <tbody id="adminComplaintsBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="adminComplaintsPagination"></div>
+      </section>
+
+      <!-- ===================== DEPARTMENTS ===================== -->
+      <section class="content-section" id="section-departments">
+        <div class="page-head">
+          <div><h1 style="margin-bottom:0;">Departments</h1><p>Create and manage civic departments.</p></div>
+          <button class="btn btn-primary" id="newDepartmentBtn">+ New Department</button>
+        </div>
+        <div class="grid-3" id="departmentsGrid"></div>
+      </section>
+
+      <!-- ===================== STAFF ===================== -->
+      <section class="content-section" id="section-staff">
+        <div class="page-head">
+          <div><h1 style="margin-bottom:0;">Department Staff</h1><p>Manage staff accounts and view performance.</p></div>
+          <button class="btn btn-primary" id="newStaffBtn">+ New Staff Account</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Assigned</th><th>Resolved</th><th>Status</th><th></th></tr></thead>
+            <tbody id="staffBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================== SLA ===================== -->
+      <section class="content-section" id="section-sla">
+        <div class="page-head"><div><h1 style="margin-bottom:0;">SLA Management</h1><p>Configure resolution-time targets by category and priority.</p></div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Category</th><th>Priority</th><th>Target (hours)</th><th>Active</th><th></th></tr></thead>
+            <tbody id="slaBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================== REPORTS ===================== -->
+      <section class="content-section" id="section-reports">
+        <div class="page-head"><div><h1 style="margin-bottom:0;">Reports</h1><p>Generate and export reports.</p></div></div>
+        <div class="panel" style="max-width:640px;">
+          <div class="form-row">
+            <div class="field"><label for="reportType">Report type</label>
+              <select id="reportType">
+                <option value="summary">All complaints</option>
+                <option value="overdue">Overdue complaints</option>
+                <option value="resolution">Resolved complaints</option>
+              </select>
+            </div>
+            <div class="field"><label for="reportFrom">From date</label><input type="date" id="reportFrom"></div>
+            <div class="field"><label for="reportTo">To date</label><input type="date" id="reportTo"></div>
+          </div>
+          <button class="btn btn-primary" id="downloadReportBtn">Download CSV</button>
+        </div>
+        <div id="reportSummary" class="mt-4"></div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===================== COMPLAINT DETAILS / ASSIGN MODAL ===================== -->
+<div class="modal-overlay" id="detailsModalOverlay">
+  <div class="modal modal-lg">
+    <div class="modal-head"><h2 id="detailsTitle" style="margin:0;">Complaint details</h2><button class="modal-close" id="detailsCloseBtn"></button></div>
+    <div id="detailsBody"></div>
+  </div>
+</div>
+
+<!-- ===================== NEW DEPARTMENT MODAL ===================== -->
+<div class="modal-overlay" id="deptModalOverlay">
+  <div class="modal">
+    <div class="modal-head"><h2 style="margin:0;">New Department</h2><button class="modal-close" id="deptModalClose"></button></div>
+    <form id="deptForm">
+      <div class="field"><label for="deptName">Department name</label><input type="text" id="deptName" required></div>
+      <div class="field"><label for="deptDesc">Description</label><textarea id="deptDesc"></textarea></div>
+      <div class="field"><label for="deptEmail">Contact email</label><input type="email" id="deptEmail"></div>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" id="deptCancelBtn">Cancel</button><button type="submit" class="btn btn-primary">Create Department</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== NEW STAFF MODAL ===================== -->
+<div class="modal-overlay" id="staffModalOverlay">
+  <div class="modal">
+    <div class="modal-head"><h2 style="margin:0;">New Staff Account</h2><button class="modal-close" id="staffModalClose"></button></div>
+    <form id="staffForm">
+      <div class="field"><label for="staffName">Full name</label><input type="text" id="staffName" required></div>
+      <div class="field"><label for="staffEmail">Email</label><input type="email" id="staffEmail" required></div>
+      <div class="field"><label for="staffPhone">Phone</label><input type="tel" id="staffPhone"></div>
+      <div class="field"><label for="staffDept">Department</label><select id="staffDept" required></select></div>
+      <div class="field"><label for="staffPassword">Temporary password</label><input type="text" id="staffPassword" required></div>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" id="staffCancelBtn">Cancel</button><button type="submit" class="btn btn-primary">Create Staff Account</button></div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../assets/js/icons.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/admin-dashboard.js"></script>
+</body>
+</html>

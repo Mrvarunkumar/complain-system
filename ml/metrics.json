@@ -1,0 +1,30 @@
+{
+  "dataset_size": 80,
+  "categories": [
+    "Drainage Issues",
+    "Electrical Problems",
+    "Garbage Accumulation",
+    "Other Civic Issues",
+    "Public Sanitation",
+    "Road Damage",
+    "Streetlight Failure",
+    "Water Leakage"
+  ],
+  "held_out_test_size": 16,
+  "results": {
+    "naive_bayes": {
+      "accuracy": 0.5625,
+      "precision": 0.5625,
+      "recall": 0.5625,
+      "f1_score": 0.5292
+    },
+    "svm": {
+      "accuracy": 0.5625,
+      "precision": 0.5625,
+      "recall": 0.5625,
+      "f1_score": 0.5292
+    }
+  },
+  "selected_model": "naive_bayes",
+  "note": "Trained on a small demo dataset shipped with this project. Replace ml/dataset.csv with real historical complaint data before relying on this in production."
+}

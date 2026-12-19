@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | Smart Complaint Management System</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="auth-shell">
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="brand-mark">SCM</span>Smart Complaint Management</a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="track-complaint.html">Track Complaint</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span id="navToggleIcon"></span></button>
+  </div>
+</header>
+
+<main class="auth-main">
+  <div class="card auth-card card-pad" style="max-width:480px;">
+    <div class="brand"><span class="brand-mark">SCM</span></div>
+    <h1>Create your citizen account</h1>
+    <p class="subtitle">Report issues and track them from one place.</p>
+
+    <div class="form-error-banner" id="errorBanner" role="alert"></div>
+    <div class="form-success-banner" id="successBanner" role="status"></div>
+
+    <form id="registerForm" novalidate>
+      <div class="field">
+        <label for="fullName">Full name</label>
+        <input type="text" id="fullName" name="fullName" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="phone">Phone number <span class="text-muted text-xs">(optional)</span></label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel">
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="new-password" required>
+          <p class="hint">At least 8 characters, with a letter and a number.</p>
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Confirm password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required>
+        </div>
+      </div>
+      <div class="field">
+        <label class="checkbox-row">
+          <input type="checkbox" id="acceptTerms" required>
+          <span>I agree to the <a href="#" id="termsLink">Terms and Conditions</a> and Privacy Policy.</span>
+        </label>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="registerSubmit">Create Account</button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+  </div>
+</main>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/home.js"></script>
+<script src="assets/js/auth.js"></script>
+</body>
+</html>

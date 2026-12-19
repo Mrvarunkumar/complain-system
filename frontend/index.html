@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Complaint Management System | Report Civic Issues</title>
+<meta name="description" content="Report civic problems like potholes, garbage and water leakage, track resolution in real time, and help your city respond faster.">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">SCM</span>
+      Smart Complaint Management
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="track-complaint.html">Track Complaint</a>
+      <a href="login.html">Log In</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Report a Complaint</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span id="navToggleIcon"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container">
+      <div>
+        <h1>Report civic problems. Track real progress.</h1>
+        <p class="lead">Potholes, garbage, water leaks, broken streetlights — tell your local government exactly what's wrong and where, and follow every step until it's resolved.</p>
+        <div class="hero-actions">
+          <a href="register.html" class="btn btn-primary">Report a Complaint</a>
+          <a href="track-complaint.html" class="btn btn-outline">Track a Complaint</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <span class="stat-icon" style="width:40px;height:40px;background:var(--color-blue-light);color:var(--color-blue);border-radius:10px;display:flex;align-items:center;justify-content:center;"></span>
+            <div>
+              <div style="font-weight:700;color:var(--color-navy)">SCM-20261219-7F3Q</div>
+              <div class="text-sm text-muted">Pothole on Main Street</div>
+            </div>
+          </div>
+          <ul class="timeline mt-4">
+            <li><div class="t-status">Submitted</div><div class="t-meta">Dec 19, 9:02 AM</div></li>
+            <li><div class="t-status">Assigned to Roads Department</div><div class="t-meta">Dec 19, 9:10 AM</div></li>
+            <li><div class="t-status">In Progress</div><div class="t-meta">Dec 19, 2:45 PM</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p>From report to resolution in four simple, transparent steps.</p>
+      </div>
+      <div class="grid-4">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Report</h3>
+          <p class="text-sm text-muted">Describe the issue, attach a photo, and share the location using GPS or an address.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>AI Classifies</h3>
+          <p class="text-sm text-muted">Our model suggests the right category and routes it to the responsible department.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Staff Resolves</h3>
+          <p class="text-sm text-muted">Department staff acknowledge, work the issue, and update status within SLA targets.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h3>You Confirm</h3>
+          <p class="text-sm text-muted">Get notified at each step, then rate how your complaint was handled.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--color-white);" id="categories">
+    <div class="container">
+      <div class="section-head">
+        <h2>Complaint categories we handle</h2>
+        <p>Every category routes automatically to the department responsible for it.</p>
+      </div>
+      <div class="grid-4" id="categoryGrid"></div>
+    </div>
+  </section>
+
+  <section class="stats-strip">
+    <div class="container">
+      <div class="grid-4">
+        <div><div class="stat-value" id="statComplaints">12,480+</div><div class="stat-label">Complaints Filed</div></div>
+        <div><div class="stat-value" id="statResolved">10,236+</div><div class="stat-label">Resolved</div></div>
+        <div><div class="stat-value" id="statDepartments">6</div><div class="stat-label">Departments</div></div>
+        <div><div class="stat-value" id="statSLA">92%</div><div class="stat-label">Within SLA</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Why report digitally</h2>
+        <p>A transparent record beats a phone call nobody can trace.</p>
+      </div>
+      <div class="grid-3">
+        <div class="feature-card">
+          <div class="feature-icon"></div>
+          <h3>Full transparency</h3>
+          <p class="text-sm text-muted">Every status change is timestamped and visible to you, from submission to resolution.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"></div>
+          <h3>Faster routing</h3>
+          <p class="text-sm text-muted">AI classification sends your complaint straight to the right department — no manual triage delays.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"></div>
+          <h3>Accountability built in</h3>
+          <p class="text-sm text-muted">SLA deadlines, escalations and performance tracking keep departments accountable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>Seen a problem in your neighborhood?</h2>
+      <p style="color:#eaf2fc;max-width:50ch;margin:0 auto var(--space-6);">It takes less than two minutes to report it and get a tracking number.</p>
+      <a href="register.html" class="btn btn-primary">Get Started</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="color:#fff;margin-bottom:var(--space-3);"><span class="brand-mark">SCM</span>Smart Complaint Management</div>
+        <p style="color:#aec4de;max-width:36ch;">A civic technology platform connecting citizens with the departments that keep cities running.</p>
+      </div>
+      <div>
+        <h3>Platform</h3>
+        <ul style="list-style:none;padding:0;">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="track-complaint.html">Track Complaint</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Account</h3>
+        <ul style="list-style:none;padding:0;">
+          <li><a href="login.html">Log In</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul style="list-style:none;padding:0;">
+          <li>support@smartcomplaint.gov</li>
+          <li>Mon–Fri, 9am–5pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Smart Complaint Management System. All rights reserved.</span>
+      <span>Built for transparent, accountable civic service.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

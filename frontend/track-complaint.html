@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track a Complaint | Smart Complaint Management System</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="brand-mark">SCM</span>Smart Complaint Management</a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="track-complaint.html">Track Complaint</a>
+      <a href="login.html">Log In</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Report a Complaint</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span id="navToggleIcon"></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-top:var(--space-12);">
+    <div class="container" style="max-width:640px;">
+      <div class="section-head" style="margin-bottom:var(--space-6);">
+        <h1>Track your complaint</h1>
+        <p>Enter the tracking number you received when you submitted your complaint.</p>
+      </div>
+
+      <div class="card card-pad">
+        <form id="trackForm" class="flex gap-3" style="flex-wrap:wrap;">
+          <div class="field" style="flex:1;min-width:220px;margin-bottom:0;">
+            <label for="trackingNumber" class="visually-hidden">Complaint tracking number</label>
+            <input type="text" id="trackingNumber" placeholder="e.g. SCM-20261219-7F3Q" required>
+          </div>
+          <button type="submit" class="btn btn-primary" id="trackSubmit">Track</button>
+        </form>
+      </div>
+
+      <div id="trackResult" class="mt-4"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Smart Complaint Management System. All rights reserved.</span>
+      <span><a href="index.html">Back to home</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/home.js"></script>
+<script src="assets/js/track.js"></script>
+</body>
+</html>
