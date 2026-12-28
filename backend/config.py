@@ -50,9 +50,16 @@ def _database_url():
     if any(marker in url for marker in placeholder_markers):
         return default_sqlite
 
-    # Neon sometimes hands out "postgres://" URLs; SQLAlchemy 1.4+/2.x needs "postgresql://"
+    # Neon sometimes hands out "postgres://" URLs; SQLAlchemy 1.4+/2.x needs "postgresql://".
     if url.startswith("postgres://"):
         url = url.replace("postgres://", "postgresql://", 1)
+
+    # SQLAlchemy 2.1+ defaults "postgresql://" to the psycopg (v3) driver, but this
+    # project depends on psycopg2-binary. Force the psycopg2 driver when no explicit
+    # driver is specified so the URL works with the installed dependency.
+    if url.startswith("postgresql://"):
+        url = url.replace("postgresql://", "postgresql+psycopg2://", 1)
+
     return url
 
 
